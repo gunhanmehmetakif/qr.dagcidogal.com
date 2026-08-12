@@ -34,10 +34,18 @@ Dockerfile, nginx.conf   → Coolify'ın kullandığı sunum yapılandırması
 |---|---|
 | `logo.webp` | renkli logo — açık zeminde |
 | `logo-ters.webp` | krem logo — koyu yeşil başlıkta |
-| `kapak.webp` | kartın üstündeki ürün fotoğrafı şeridi |
-| `desen.webp` | sayfa arka planı ve başlık dokusu |
+| `kapak.webp` | kartın üstündeki banner (1000×482 oranında kesilmiş) |
+| `desen.webp` | sayfa arka planı |
 | `og.jpg` | WhatsApp/Facebook paylaşım önizlemesi (1200×630) |
 | `favicon.png`, `apple-touch-icon.png` | sekme ve ana ekran ikonu |
+| `platform/*.png` | Trendyol, Hepsiburada, n11, Instagram, Facebook, YouTube logoları |
+
+`kapak.webp` **CSS'te kırpılmaz** — `.cover` `aspect-ratio: 1000/482` kullanır,
+yani görsel banner oranında dosyanın kendisinde kesilmiştir. Fotoğraf
+değişirse yeni dosya da aynı orana getirilmeli, yoksa CSS'teki oran güncellenmeli.
+
+Platform logoları `https://www.google.com/s2/favicons?domain=<alan>&sz=128`
+ile indirilip yerelde tutuluyor; sayfa dışarıya hiçbir istek atmaz.
 
 Kaynak dosyalar `/logo/` altında durur; `assets/img/` içindekiler bunlardan
 küçültülüp optimize edilerek üretilmiştir. Yeni bir marka görseli gelirse
@@ -75,9 +83,17 @@ Renkler logodan örneklendi (koyu yeşil `#204010`, açık yeşil `#A0C020`):
 
 Yazı tipleri: başlıklar **Fraunces**, gövde **Inter** (Google Fonts).
 
-Hazır bileşenler: `.card`, `.cover`, `.hero` (+ `__logo`/`__role`/`__tagline`),
-`.section`, `.actions` + `.action`, `.links` + `.link`, `.info`,
-`.footer-actions`, `.btn`, `.toast`.
+Hazır bileşenler: `.card`, `.cover` (banner), `.hero` (+ `__avatar` / `__name` /
+`__role` / `__tagline`), `.section`, `.actions` + `.action`, `.links` + `.link`,
+`.info`, `.footer-actions`, `.btn`, `.toast`.
+
+Kart başlığı **banner + üzerine taşan yuvarlak logo** düzenindedir:
+`.hero__avatar` koyu yeşil daire olup `margin-top: -63px` ile yüksekliğinin
+yarısı kadar banner'ın üstüne biner. Daire boyutu değişirse negatif üst
+boşluk da yarısı kadar güncellenmeli.
+
+Bağlantı listesindeki platform logoları `.link__icon--brand` ile beyaz karo
+içinde gösterilir; ikon `<img>` olarak konur, SVG değil.
 
 ## Git / yayına alma
 

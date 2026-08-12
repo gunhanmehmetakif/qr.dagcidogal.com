@@ -65,87 +65,72 @@ a { color: inherit; }
   overflow: hidden;
 }
 
-/* --- ürün fotoğrafı şeridi ---------------------------------------------- */
+/* --- ürün fotoğrafı banner'ı -------------------------------------------- */
 
+/* görsel banner oranında kesildi; aspect-ratio ile kırpılmadan ölçeklenir */
 .cover {
-  height: 140px;
+  aspect-ratio: 1000 / 482;
   background-color: var(--forest-dk);
   background-image: url("/assets/img/kapak.webp");
   background-size: cover;
-  background-position: center 60%;
+  background-position: center;
   background-repeat: no-repeat;
 }
 
-/* --- marka başlığı (koyu, dokulu) --------------------------------------- */
+/* --- marka başlığı: banner'a taşan yuvarlak logo ------------------------ */
 
 .hero {
-  padding: 26px 26px 24px;
+  padding: 0 26px 24px;
   text-align: center;
-  color: #fff;
-  background-color: var(--forest-dk);
-  background-image:
-    linear-gradient(168deg, rgba(38, 68, 26, .93) 0%, rgba(15, 30, 9, .97) 100%),
-    url("/assets/img/desen.webp");
-  background-size: auto, 420px auto;
-  background-position: center, center;
-}
-
-.hero__logo { margin: 0 0 18px; }
-
-.hero__logo img {
-  width: min(214px, 62%);
-  height: auto;
-  margin: 0 auto;
-}
-
-.hero__role {
-  margin: 0;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--leaf-lt);
-}
-
-.hero__tagline {
-  margin: 11px 0 0;
-  font-family: var(--font-display);
-  font-size: 17px;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, .88);
-  text-wrap: balance;
-}
-
-/* --- açık marka başlığı (iç sayfalar) ----------------------------------- */
-
-.brandhead {
-  padding: 32px 26px 26px;
-  text-align: center;
+  background: var(--card);
   border-bottom: 1px solid var(--line);
 }
 
-.brandhead img { width: min(220px, 62%); margin: 0 auto 18px; }
+/* logonun yarısı banner'ın üstünde durur */
+.hero__avatar {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 126px;
+  height: 126px;
+  margin: -63px auto 16px;
+  border-radius: 50%;
+  background: var(--forest);
+  box-shadow: 0 0 0 5px var(--card),
+              0 12px 28px -12px rgba(20, 38, 13, .65);
+}
 
-.brandhead__title {
+.hero__avatar img {
+  width: 78%;
+  height: auto;
+  transform: translateY(-2px);
+}
+
+.hero__name {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 24px;
+  font-size: 27px;
+  line-height: 1.15;
+  letter-spacing: -.01em;
   color: var(--forest);
+  text-wrap: balance;
 }
 
-.brandhead__sub {
-  margin: 8px 0 0;
-  font-size: 12px;
+.hero__role {
+  margin: 9px 0 0;
+  font-size: 11.5px;
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--moss);
 }
 
-.brandhead__text {
+.hero__tagline {
   margin: 12px 0 0;
   font-size: 15px;
+  line-height: 1.5;
   color: var(--ink-soft);
   text-wrap: balance;
 }
@@ -239,13 +224,20 @@ a { color: inherit; }
 }
 .link__icon svg { width: 20px; height: 20px; }
 
-.link__icon--instagram {
-  background: linear-gradient(45deg, #f9a03c 0%, #e6683c 30%, #dc2743 55%, #cc2366 75%, #bc1888 100%);
+/* platformların kendi logoları — beyaz karo üstünde */
+.link__icon--brand {
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 7px;
 }
-.link__icon--facebook { background: #1877f2; }
-.link__icon--youtube  { background: #ff0000; }
-.link__icon--clay     { background: var(--clay); }
-.link__icon--moss     { background: var(--moss); }
+.link__icon--brand img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.link__icon--clay { background: var(--clay); }
+.link__icon--moss { background: var(--moss); }
 
 .link__text { min-width: 0; flex: 1; }
 
