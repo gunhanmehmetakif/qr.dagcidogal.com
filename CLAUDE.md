@@ -20,6 +20,7 @@ Dağcı Doğal'ın QR kodlarının açtığı **statik** sayfaların deposu.
 ```
 /                       → index.html   (QR sayfalarının listesi, noindex)
 /dagcidogal/            → index.html   (dijital kartvizit)
+/tanitim                → klasörü yok! nginx.conf'ta 302 yönlendirme
 /assets/css/site.css    → tüm sayfaların ortak stili
 /assets/img/            → web için optimize marka görselleri
 /assets/vcf/            → rehbere eklenen .vcf kartları
@@ -93,6 +94,41 @@ küçültülüp optimize edilerek üretilmiştir. Yeni bir marka görseli gelirs
 
 Dockerfile `COPY . .` yaptığı için yeni klasör **otomatik** imaja girer;
 ayrıca bir şey eklemeye gerek yok.
+
+## Yönlendirme adresleri (sayfa değil)
+
+Bazı QR adresleri sayfa göstermez, doğrudan başka bir adrese gönderir.
+Bunların **klasörü yoktur** — tamamı `nginx.conf` içindeki *Yönlendirmeler*
+bloğunda tanımlıdır. `/tanitim` klasörü aramak boşuna, dosya yok.
+
+Yayındaki yönlendirmeler:
+
+| Adres | Hedef |
+|---|---|
+| `/tanitim` | `https://dagcidogal.com/` |
+
+**Hedefi değiştirmek:** `nginx.conf` içindeki ilgili `return 302 ...` satırını
+düzenle, `main`'e push et. Coolify yeniden deploy edince anında geçerli olur.
+
+Yeni yönlendirme eklerken kalıbı aynen kopyala:
+
+```nginx
+location ~* ^/kampanya/?$ {
+    return 302 https://ornek.com/hedef;
+}
+```
+
+- **302 kullanılır, 301 kullanılmaz.** 301'i tarayıcı süresiz önbelleğe alır;
+  hedef değişse bile QR okutan kişi eski adrese gitmeye devam eder. Yönlendirme
+  hedefinin ileride değişebileceği varsayılır, bu yüzden her zaman 302.
+- `~*` ve `/?$` bilerek yazılır: QR kodlar bazen daha küçük kalsın diye adresi
+  büyük harfle kodlar (`/TANITIM`), ayrıca sondaki `/` olsa da olmasa da
+  çalışması gerekir.
+- Bu bloklar `location /` bloğundan **önce** durur; nginx'te regex konumlar
+  önek konumlardan öncelikli olduğu için sıra aslında kritik değil, ama
+  okunurluk için yukarıda tutulur.
+- Kök `index.html` listesine `.link__tag` etiketiyle eklenir.
+  **`sitemap.xml`'e eklenmez** — yönlendirme indekslenecek içerik değildir.
 
 ## Ortak stil sistemi
 
