@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;Dağcı Doğal;;;
+FN:Dağcı Doğal
+ORG:Dağcı Doğal Gıda
+TITLE:Doğal Gıda ve Kuruyemiş
+TEL;TYPE=WORK,VOICE:+905550000000
+TEL;TYPE=CELL,VOICE:+905550000000
+EMAIL;TYPE=INTERNET,WORK:info@dagcidogal.com
+URL:https://dagcidogal.com
+URL;TYPE=Instagram:https://instagram.com/dagcidogal
+ADR;TYPE=WORK:;;Örnek Mah. Örnek Cad. No: 1;Merkez;Örnek İl;00000;Türkiye
+NOTE:Doğadan sofranıza. Dijital kartvizit: https://qr.dagcidogal.com/dagcidogal
+X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/dagcidogal
+END:VCARD

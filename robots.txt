@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /dagcidogal
+Disallow: /assets/vcf/
+
+Sitemap: https://qr.dagcidogal.com/sitemap.xml
