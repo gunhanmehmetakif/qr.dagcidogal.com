@@ -9,3 +9,6 @@ Dockerfile
 
 # marka kaynak dosyalari (yalnizca depoda dursun, yayinlanmasin)
 logo/
+
+# yerel gelistirme yardimcilari
+*.bat
