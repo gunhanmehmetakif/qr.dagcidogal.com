@@ -1,15 +1,14 @@
 BEGIN:VCARD
 VERSION:3.0
-N:;Dağcı Doğal;;;
-FN:Dağcı Doğal
-ORG:Dağcı Doğal Gıda
-TITLE:Doğal Gıda ve Kuruyemiş
-TEL;TYPE=WORK,VOICE:+905550000000
-TEL;TYPE=CELL,VOICE:+905550000000
-EMAIL;TYPE=INTERNET,WORK:info@dagcidogal.com
+N:;Dağcı Doğal Ürünler;;;
+FN:Dağcı Doğal Ürünler
+ORG:Dağcı Doğal Ürünler
+TITLE:Aktar · Bitkisel Ürünler · Kuruyemiş
+TEL;TYPE=WORK,VOICE:+902124502444
+TEL;TYPE=CELL,VOICE:+905494502444
 URL:https://dagcidogal.com
-URL;TYPE=Instagram:https://instagram.com/dagcidogal
-ADR;TYPE=WORK:;;Örnek Mah. Örnek Cad. No: 1;Merkez;Örnek İl;00000;Türkiye
-NOTE:Doğadan sofranıza. Dijital kartvizit: https://qr.dagcidogal.com/dagcidogal
-X-SOCIALPROFILE;TYPE=instagram:https://instagram.com/dagcidogal
+ADR;TYPE=WORK:;;Bağlarçeşme Mah. Doğan Araslı Blv. No: 139/B;Esenyurt;İstanbul;34517;Türkiye
+NOTE:2001'den beri geleneksel bitkilerde güven standardı. Her gün 09:00-22:00. Dijital kartvizit: https://qr.dagcidogal.com/dagcidogal
+X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/dagcidogal/
+X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/dagcidogalurunler/
 END:VCARD

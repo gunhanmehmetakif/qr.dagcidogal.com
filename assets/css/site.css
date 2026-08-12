@@ -1,26 +1,29 @@
 /* ==========================================================================
    qr.dagcidogal.com — ortak stil dosyası
-   Tüm QR sayfaları bu dosyayı kullanır. Sayfaya özel renk gerekirse
-   ilgili sayfada :root değişkenleri override edilir.
+   Renkler Dağcı Doğal logosundan örneklendi:
+   koyu yeşil #204010 · açık yeşil #A0C020 · kahve #6B3A1F
    ========================================================================== */
 
 :root {
-  --ink:        #16211c;
-  --ink-soft:   #5c6b63;
-  --paper:      #f7f3ea;
+  --ink:        #1a2214;
+  --ink-soft:   #5d6a55;
+  --paper:      #f4f1e6;
   --card:       #ffffff;
-  --forest:     #1e3a2f;
-  --forest-dk:  #12241d;
-  --moss:       #3e6b54;
-  --honey:      #c8912f;
-  --honey-soft: #f0e2c4;
-  --line:       rgba(30, 58, 47, .12);
+
+  --forest:     #26441a;
+  --forest-dk:  #14260d;
+  --moss:       #46661e;
+  --leaf:       #a3c62e;
+  --leaf-lt:    #b7db5c;
+  --clay:       #8a5a2b;
+
+  --line:       rgba(38, 68, 26, .13);
   --whatsapp:   #1faa54;
 
   --radius-lg: 26px;
   --radius-md: 16px;
-  --shadow: 0 1px 2px rgba(18, 36, 29, .06),
-            0 12px 40px -12px rgba(18, 36, 29, .22);
+  --shadow: 0 1px 2px rgba(20, 38, 13, .06),
+            0 14px 44px -14px rgba(20, 38, 13, .28);
 
   --font-display: "Fraunces", "Georgia", "Times New Roman", serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -33,16 +36,16 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  padding: 32px 16px 40px;
+  padding: 30px 16px 40px;
   min-height: 100dvh;
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.55;
   color: var(--ink);
   background-color: var(--paper);
-  background-image:
-    radial-gradient(760px 420px at 50% -8%, rgba(62, 107, 84, .18), transparent 70%),
-    radial-gradient(560px 360px at 100% 100%, rgba(200, 145, 47, .12), transparent 68%);
+  background-image: url("/assets/img/desen.webp");
+  background-size: 540px auto;
+  background-position: center top;
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
 }
@@ -62,80 +65,92 @@ a { color: inherit; }
   overflow: hidden;
 }
 
-/* --- başlık ------------------------------------------------------------- */
+/* --- ürün fotoğrafı şeridi ---------------------------------------------- */
+
+.cover {
+  height: 140px;
+  background-color: var(--forest-dk);
+  background-image: url("/assets/img/kapak.webp");
+  background-size: cover;
+  background-position: center 60%;
+  background-repeat: no-repeat;
+}
+
+/* --- marka başlığı (koyu, dokulu) --------------------------------------- */
 
 .hero {
-  position: relative;
-  padding: 34px 24px 0;
-  background: linear-gradient(168deg, var(--forest) 0%, var(--forest-dk) 100%);
-  color: #fff;
+  padding: 26px 26px 24px;
   text-align: center;
+  color: #fff;
+  background-color: var(--forest-dk);
+  background-image:
+    linear-gradient(168deg, rgba(38, 68, 26, .93) 0%, rgba(15, 30, 9, .97) 100%),
+    url("/assets/img/desen.webp");
+  background-size: auto, 420px auto;
+  background-position: center, center;
 }
 
-.hero__ridge {
-  display: block;
-  width: 100%;
+.hero__logo { margin: 0 0 18px; }
+
+.hero__logo img {
+  width: min(214px, 62%);
   height: auto;
-  margin-top: 22px;
-}
-
-.hero__badge {
-  width: 34px;
-  height: 34px;
-  margin: 0 auto 18px;
-  opacity: .5;
-}
-
-.logo {
-  position: relative;
-  z-index: 1;
-  width: 104px;
-  height: 104px;
   margin: 0 auto;
-  border-radius: 50%;
-  background: var(--card);
-  padding: 7px;
-  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .45);
 }
 
-.logo img, .logo svg { border-radius: 50%; }
+.hero__role {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--leaf-lt);
+}
 
-.identity {
-  padding: 18px 24px 26px;
+.hero__tagline {
+  margin: 11px 0 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, .88);
+  text-wrap: balance;
+}
+
+/* --- açık marka başlığı (iç sayfalar) ----------------------------------- */
+
+.brandhead {
+  padding: 32px 26px 26px;
   text-align: center;
   border-bottom: 1px solid var(--line);
 }
 
-.identity__name {
+.brandhead img { width: min(220px, 62%); margin: 0 auto 18px; }
+
+.brandhead__title {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 30px;
-  line-height: 1.15;
-  letter-spacing: -.01em;
+  font-size: 24px;
   color: var(--forest);
 }
 
-.identity__role {
+.brandhead__sub {
   margin: 8px 0 0;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--honey);
+  color: var(--moss);
 }
 
-.identity__tagline {
-  margin: 14px 0 0;
+.brandhead__text {
+  margin: 12px 0 0;
   font-size: 15px;
   color: var(--ink-soft);
   text-wrap: balance;
 }
 
-/* logoyu başlığın üstüne taşırmak için */
-.hero + .identity .logo { margin-top: -58px; }
-
-/* --- bölüm başlıkları --------------------------------------------------- */
+/* --- bölümler ----------------------------------------------------------- */
 
 .section { padding: 22px 20px; border-bottom: 1px solid var(--line); }
 .section:last-of-type { border-bottom: 0; }
@@ -166,7 +181,7 @@ a { color: inherit; }
   padding: 14px 6px;
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
-  background: #fcfaf6;
+  background: #fbfaf5;
   font-size: 12.5px;
   font-weight: 600;
   color: var(--forest);
@@ -177,7 +192,7 @@ a { color: inherit; }
 .action:hover, .action:focus-visible {
   background: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px -10px rgba(18, 36, 29, .35);
+  box-shadow: 0 8px 20px -10px rgba(20, 38, 13, .35);
 }
 
 .action svg { width: 22px; height: 22px; }
@@ -200,16 +215,16 @@ a { color: inherit; }
   padding: 13px 16px;
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
-  background: #fcfaf6;
+  background: #fbfaf5;
   text-decoration: none;
   transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
 }
 
 .link:hover, .link:focus-visible {
   background: #fff;
-  border-color: rgba(200, 145, 47, .5);
+  border-color: rgba(163, 198, 46, .75);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px -10px rgba(18, 36, 29, .3);
+  box-shadow: 0 8px 20px -10px rgba(20, 38, 13, .3);
 }
 
 .link__icon {
@@ -227,8 +242,10 @@ a { color: inherit; }
 .link__icon--instagram {
   background: linear-gradient(45deg, #f9a03c 0%, #e6683c 30%, #dc2743 55%, #cc2366 75%, #bc1888 100%);
 }
-.link__icon--honey { background: var(--honey); }
-.link__icon--moss  { background: var(--moss); }
+.link__icon--facebook { background: #1877f2; }
+.link__icon--youtube  { background: #ff0000; }
+.link__icon--clay     { background: var(--clay); }
+.link__icon--moss     { background: var(--moss); }
 
 .link__text { min-width: 0; flex: 1; }
 
@@ -248,7 +265,7 @@ a { color: inherit; }
   text-overflow: ellipsis;
 }
 
-.link__chevron { flex: 0 0 auto; width: 18px; height: 18px; color: #b9c3bd; }
+.link__chevron { flex: 0 0 auto; width: 18px; height: 18px; color: #b6bfae; }
 
 /* --- bilgi satırları ---------------------------------------------------- */
 
@@ -276,6 +293,13 @@ a { color: inherit; }
 .info__value { margin: 2px 0 0; font-size: 15px; }
 .info__value a { text-decoration: none; border-bottom: 1px solid var(--line); }
 
+.info__note {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--moss);
+  font-weight: 600;
+}
+
 /* --- alt aksiyonlar ----------------------------------------------------- */
 
 .footer-actions {
@@ -283,7 +307,7 @@ a { color: inherit; }
   grid-template-columns: 1fr auto;
   gap: 10px;
   padding: 20px;
-  background: #fbf8f2;
+  background: #faf8f1;
   border-top: 1px solid var(--line);
 }
 
@@ -308,7 +332,7 @@ a { color: inherit; }
 .btn--primary {
   background: var(--forest);
   color: #fff;
-  box-shadow: 0 10px 24px -12px rgba(18, 36, 29, .9);
+  box-shadow: 0 10px 24px -12px rgba(20, 38, 13, .9);
 }
 .btn--primary:hover, .btn--primary:focus-visible { background: var(--forest-dk); }
 
@@ -317,7 +341,7 @@ a { color: inherit; }
   border-color: var(--line);
   color: var(--forest);
 }
-.btn--ghost:hover, .btn--ghost:focus-visible { border-color: var(--honey); }
+.btn--ghost:hover, .btn--ghost:focus-visible { border-color: var(--leaf); }
 
 /* --- sayfa altı --------------------------------------------------------- */
 
@@ -359,14 +383,15 @@ a { color: inherit; }
 }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
-:focus-visible { outline: 2px solid var(--honey); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
 @media (max-width: 380px) {
-  body { padding: 20px 12px 32px; }
-  .identity__name { font-size: 26px; }
+  body { padding: 18px 12px 32px; }
+  .hero { padding: 28px 20px 26px; }
+  .hero__tagline { font-size: 16px; }
   .action { font-size: 11.5px; }
 }

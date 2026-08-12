@@ -21,11 +21,27 @@ Dağcı Doğal'ın QR kodlarının açtığı **statik** sayfaların deposu.
 /                       → index.html   (QR sayfalarının listesi, noindex)
 /dagcidogal/            → index.html   (dijital kartvizit)
 /assets/css/site.css    → tüm sayfaların ortak stili
-/assets/img/            → logo.svg, favicon.svg
+/assets/img/            → web için optimize marka görselleri
 /assets/vcf/            → rehbere eklenen .vcf kartları
+/logo/                  → marka kaynak dosyaları (yayınlanmaz, .dockerignore)
 404.html, robots.txt, sitemap.xml
 Dockerfile, nginx.conf   → Coolify'ın kullandığı sunum yapılandırması
 ```
+
+### Görseller
+
+| Dosya | Kullanım |
+|---|---|
+| `logo.webp` | renkli logo — açık zeminde |
+| `logo-ters.webp` | krem logo — koyu yeşil başlıkta |
+| `kapak.webp` | kartın üstündeki ürün fotoğrafı şeridi |
+| `desen.webp` | sayfa arka planı ve başlık dokusu |
+| `og.jpg` | WhatsApp/Facebook paylaşım önizlemesi (1200×630) |
+| `favicon.png`, `apple-touch-icon.png` | sekme ve ana ekran ikonu |
+
+Kaynak dosyalar `/logo/` altında durur; `assets/img/` içindekiler bunlardan
+küçültülüp optimize edilerek üretilmiştir. Yeni bir marka görseli gelirse
+önce `/logo/` içine konur, sonra web boyutuna indirilip `assets/img/`e yazılır.
 
 ## Yeni QR sayfası ekleme
 
@@ -45,19 +61,23 @@ ayrıca bir şey eklemeye gerek yok.
 
 `assets/css/site.css` içindeki CSS değişkenleri:
 
+Renkler logodan örneklendi (koyu yeşil `#204010`, açık yeşil `#A0C020`):
+
 | Değişken | Renk | Kullanım |
 |---|---|---|
-| `--forest` | `#1E3A2F` | ana kurumsal yeşil |
-| `--forest-dk` | `#12241D` | koyu geçiş / zemin |
-| `--moss` | `#3E6B54` | ikincil yeşil |
-| `--honey` | `#C8912F` | altın vurgu |
-| `--paper` | `#F7F3EA` | sayfa arka planı |
-| `--ink` / `--ink-soft` | `#16211C` / `#5C6B63` | metin |
+| `--forest` | `#26441A` | ana kurumsal yeşil |
+| `--forest-dk` | `#14260D` | koyu geçiş / zemin |
+| `--moss` | `#46661E` | okunaklı ikincil yeşil (metin) |
+| `--leaf` / `--leaf-lt` | `#A3C62E` / `#B7DB5C` | açık yeşil vurgu (dekoratif) |
+| `--clay` | `#8A5A2B` | pazaryeri ikonları |
+| `--paper` | `#F4F1E6` | sayfa arka planı |
+| `--ink` / `--ink-soft` | `#1A2214` / `#5D6A55` | metin |
 
 Yazı tipleri: başlıklar **Fraunces**, gövde **Inter** (Google Fonts).
 
-Hazır bileşenler: `.card`, `.hero`, `.identity`, `.section`, `.actions` +
-`.action`, `.links` + `.link`, `.info`, `.footer-actions`, `.btn`, `.toast`.
+Hazır bileşenler: `.card`, `.cover`, `.hero` (+ `__logo`/`__role`/`__tagline`),
+`.section`, `.actions` + `.action`, `.links` + `.link`, `.info`,
+`.footer-actions`, `.btn`, `.toast`.
 
 ## Git / yayına alma
 

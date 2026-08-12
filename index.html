@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dağcı Doğal — QR Sayfaları</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1E3A2F">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#26441A">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="256x256">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,14 +16,15 @@
 <body>
 
 <main class="card">
-  <section class="identity" style="padding-top:34px">
-    <div class="logo" style="margin-bottom:16px">
-      <img src="/assets/img/logo.svg" width="90" height="90" alt="Dağcı Doğal logosu">
-    </div>
-    <h1 class="identity__name">Dağcı Doğal</h1>
-    <p class="identity__role">QR Sayfaları</p>
-    <p class="identity__tagline">Bu adres yalnızca QR kodlarımızın yönlendirildiği sayfaları barındırır.</p>
-  </section>
+  <div class="cover" role="img" aria-label="Dağcı Doğal ürünleri"></div>
+
+  <header class="hero">
+    <p class="hero__logo">
+      <img src="/assets/img/logo-ters.webp" width="214" height="89" alt="Dağcı Doğal">
+    </p>
+    <h1 class="hero__role">QR Sayfaları</h1>
+    <p class="hero__tagline">Bu adres yalnızca QR kodlarımızın açtığı sayfaları barındırır.</p>
+  </header>
 
   <section class="section" aria-labelledby="t-sayfalar">
     <h2 class="section__title" id="t-sayfalar">Yayındaki Sayfalar</h2>
@@ -47,7 +49,7 @@
   </section>
 </main>
 
-<p class="colophon">© <span id="yil">2026</span> Dağcı Doğal</p>
+<p class="colophon">© <span id="yil">2026</span> Dağcı Doğal Ürünler</p>
 
 <script>document.getElementById('yil').textContent = new Date().getFullYear();</script>
 </body>

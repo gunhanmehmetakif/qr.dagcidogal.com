@@ -14,3 +14,6 @@ Desktop.ini
 *.log
 *.tmp
 /tmp/
+
+# Referans ekran görüntüleri (marka kaynak dosyaları depoda kalır)
+logo/image*.png

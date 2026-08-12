@@ -6,3 +6,6 @@
 *.md
 Dockerfile
 .dockerignore
+
+# marka kaynak dosyalari (yalnizca depoda dursun, yayinlanmasin)
+logo/
