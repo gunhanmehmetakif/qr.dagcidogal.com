@@ -17,3 +17,6 @@ Desktop.ini
 
 # Referans ekran görüntüleri (marka kaynak dosyaları depoda kalır)
 logo/image*.png
+
+# harita üretim betiğinin indirdiği OSM karo önbelleği
+tools/tiles/

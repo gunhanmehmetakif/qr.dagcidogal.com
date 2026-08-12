@@ -77,13 +77,71 @@
         Mağazayı Ara
       </a>
 
-      <a class="action" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ba%C4%9Flar%C3%A7e%C5%9Fme%2C+Do%C4%9Fan+Arasl%C4%B1+Blv.+139+B%2C+34517+Esenyurt%2F%C4%B0stanbul" target="_blank" rel="noopener">
+      <a class="action" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.0365838%2C28.6788205" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
           <path d="M12 2.6 21.4 12 12 21.4 2.6 12 12 2.6Z" stroke-linejoin="round"/>
           <path d="M9.6 14.4V11a1.6 1.6 0 0 1 1.6-1.6h3.2m0 0-1.7-1.7m1.7 1.7-1.7 1.7" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         Yol Tarifi
       </a>
+    </div>
+  </section>
+
+  <!-- ---------- Mağaza + harita ---------- -->
+  <section class="section" aria-labelledby="t-magaza">
+    <h2 class="section__title" id="t-magaza">Mağazamız</h2>
+
+    <!-- koordinat mağazanın tam noktası (Google Haritalar kaydından alındı) -->
+    <a class="mapcard" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.0365838%2C28.6788205" target="_blank" rel="noopener">
+      <span class="mapcard__map" role="img" aria-label="Mağazanın harita üzerindeki konumu"></span>
+      <span class="mapcard__bar">
+        <svg class="mapcard__pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" stroke-linejoin="round"/>
+          <circle cx="12" cy="10" r="2.6"/>
+        </svg>
+        <span class="mapcard__text">
+          <span class="mapcard__addr">Bağlarçeşme Mah. Doğan Araslı Blv. No: 139/B</span>
+          <span class="mapcard__city">34517 Esenyurt / İstanbul</span>
+        </span>
+        <span class="mapcard__cta">Yol tarifi</span>
+      </span>
+    </a>
+
+    <div class="info info--spaced">
+
+      <div class="info__row">
+        <svg class="info__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5.2l3.2 2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <p class="info__label">Çalışma Saatleri</p>
+          <p class="info__value">Her gün&nbsp;&nbsp;09:00 – 22:00</p>
+        </div>
+      </div>
+
+      <div class="info__row">
+        <svg class="info__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.2 2 2 0 0 1 6.5 3Z" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <p class="info__label">Telefon</p>
+          <p class="info__value"><a href="tel:+902124502444">0212 450 24 44</a> &nbsp;·&nbsp; Mağaza</p>
+          <p class="info__value"><a href="tel:+905494502444">0549 450 24 44</a> &nbsp;·&nbsp; WhatsApp destek</p>
+        </div>
+      </div>
+
+      <div class="info__row">
+        <svg class="info__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+          <path d="m3.5 7 8.5 6 8.5-6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <p class="info__label">E-posta</p>
+          <p class="info__value"><a href="mailto:info@dagcidogal.com">info@dagcidogal.com</a></p>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -194,64 +252,6 @@
     </div>
   </section>
 
-  <!-- ---------- Mağaza ---------- -->
-  <section class="section" aria-labelledby="t-magaza">
-    <h2 class="section__title" id="t-magaza">Mağazamız</h2>
-    <div class="info">
-
-      <div class="info__row">
-        <svg class="info__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" stroke-linejoin="round"/>
-          <circle cx="12" cy="10" r="2.6"/>
-        </svg>
-        <div>
-          <p class="info__label">Adres</p>
-          <p class="info__value">
-            Bağlarçeşme Mah. Doğan Araslı Blv. No: 139/B<br>
-            34517 Esenyurt / İstanbul
-          </p>
-          <p class="info__note">
-            <a href="https://maps.google.com/?cid=17223147066597946612" target="_blank" rel="noopener">Haritada aç →</a>
-          </p>
-        </div>
-      </div>
-
-      <div class="info__row">
-        <svg class="info__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/>
-          <path d="M12 7v5.2l3.2 2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div>
-          <p class="info__label">Çalışma Saatleri</p>
-          <p class="info__value">Her gün&nbsp;&nbsp;09:00 – 22:00</p>
-        </div>
-      </div>
-
-      <div class="info__row">
-        <svg class="info__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.2 2 2 0 0 1 6.5 3Z" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div>
-          <p class="info__label">Telefon</p>
-          <p class="info__value"><a href="tel:+902124502444">0212 450 24 44</a> &nbsp;·&nbsp; Mağaza</p>
-          <p class="info__value"><a href="tel:+905494502444">0549 450 24 44</a> &nbsp;·&nbsp; WhatsApp destek</p>
-        </div>
-      </div>
-
-      <div class="info__row">
-        <svg class="info__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
-          <path d="m3.5 7 8.5 6 8.5-6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div>
-          <p class="info__label">E-posta</p>
-          <p class="info__value"><a href="mailto:info@dagcidogal.com">info@dagcidogal.com</a></p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
   <!-- ---------- Alt aksiyonlar ---------- -->
   <div class="footer-actions">
     <a class="btn btn--primary" href="/assets/vcf/dagcidogal.vcf" download="dagci-dogal.vcf">
@@ -299,6 +299,12 @@
     "postalCode": "34517",
     "addressCountry": "TR"
   },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 41.0365838,
+    "longitude": 28.6788205
+  },
+  "hasMap": "https://maps.google.com/?cid=17223147066597946612",
   "openingHoursSpecification": [{
     "@type": "OpeningHoursSpecification",
     "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],

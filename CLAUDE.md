@@ -36,6 +36,7 @@ Dockerfile, nginx.conf   → Coolify'ın kullandığı sunum yapılandırması
 | `logo-ters.webp` | krem logo — koyu yeşil başlıkta |
 | `kapak.webp` | kartın üstündeki banner — mağaza içi fotoğrafı, 2.075 oranında kesilmiş |
 | `desen.webp` | sayfa arka planı |
+| `harita.webp` | mağaza konumu haritası (840×420, sayfada 2× olarak yarısı) |
 | `og.jpg` | WhatsApp/Facebook paylaşım önizlemesi (1200×630) |
 | `favicon.png`, `apple-touch-icon.png` | sekme ve ana ekran ikonu |
 | `platform/*.png` | Trendyol, Hepsiburada, n11, Instagram, Facebook, YouTube logoları |
@@ -51,6 +52,29 @@ bir mağaza fotoğrafı gelirse aynı oranda kesilip değiştirilmeli.
 
 Platform logoları `https://www.google.com/s2/favicons?domain=<alan>&sz=128`
 ile indirilip yerelde tutuluyor; sayfa dışarıya hiçbir istek atmaz.
+
+### Harita
+
+`harita.webp` **statik bir görseldir** — gömülü harita, iframe veya API anahtarı
+yok, sayfa hiçbir harita servisine istek atmaz. OpenStreetMap karolarından
+(zoom 17) birleştirilip merkeze marka yeşili iğne çizilerek üretildi.
+Görselin sağ altındaki `© OpenStreetMap` atfı **ODbL lisansı gereği zorunludur,
+silinmemeli**.
+
+Mağaza koordinatı: **41.0365838, 28.6788205** (Google Haritalar kaydından).
+Yol tarifi bağlantıları adres metni yerine bu koordinatı kullanır — Doğan
+Araslı Bulvarı çok uzun olduğu için adresle arama yanlış noktaya düşebiliyor.
+
+Konum değişirse harita yeniden üretilmeli:
+
+```bash
+# tools/harita_uret.py içindeki LAT / LON değerlerini güncelle, sonra:
+python tools/harita_uret.py
+```
+
+Betik karoları `tools/tiles/` altında önbelleğe alır (git'e girmez) ve
+`assets/img/harita.webp` dosyasını yeniden yazar. `tools/` klasörü sunucuya
+kopyalanmaz.
 
 Kaynak dosyalar `/logo/` altında durur; `assets/img/` içindekiler bunlardan
 küçültülüp optimize edilerek üretilmiştir. Yeni bir marka görseli gelirse

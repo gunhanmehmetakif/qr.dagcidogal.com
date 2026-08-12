@@ -262,9 +262,85 @@ a { color: inherit; }
 
 .link__chevron { flex: 0 0 auto; width: 18px; height: 18px; color: #b6bfae; }
 
+/* --- harita kartı ------------------------------------------------------- */
+
+.mapcard {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #fbfaf5;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+
+.mapcard:hover, .mapcard:focus-visible {
+  border-color: rgba(163, 198, 46, .75);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgba(20, 38, 13, .38);
+}
+
+/* görsel 2x üretildi (840×420), sayfada yarısı gösterilir */
+.mapcard__map {
+  display: block;
+  aspect-ratio: 2 / 1;
+  background-color: #e9e5dc;
+  background-image: url("/assets/img/harita.webp");
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.mapcard__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.mapcard__pin {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  color: var(--moss);
+}
+
+.mapcard__text { flex: 1; min-width: 0; }
+
+.mapcard__addr {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.mapcard__city {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.mapcard__cta {
+  flex: 0 0 auto;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--forest);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mapcard:hover .mapcard__cta, .mapcard:focus-visible .mapcard__cta {
+  background: var(--forest-dk);
+}
+
 /* --- bilgi satırları ---------------------------------------------------- */
 
 .info { display: grid; gap: 14px; }
+.info--spaced { margin-top: 18px; }
 
 .info__row { display: flex; gap: 14px; align-items: flex-start; }
 
