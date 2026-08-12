@@ -13,3 +13,6 @@ logo/
 # yerel gelistirme yardimcilari
 *.bat
 tools/
+
+# basiya giden QR kodlari — sitede yayinlanmaz
+qr-kodlar/
