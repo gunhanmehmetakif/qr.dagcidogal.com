@@ -21,4 +21,10 @@ python -m http.server 8080
 - Ortak stil: `assets/css/site.css`
 - Her QR sayfası kendi klasöründe `index.html` olarak durur
 
+## Yayına alma
+
+VPS üzerindeki **Coolify** bu depoyu izler; `main` dalına push edildiğinde
+otomatik olarak çeker ve deploy eder. Sunum `Dockerfile` + `nginx.conf`
+(nginx alpine, port 80) ile yapılır.
+
 Ayrıntılar ve katkı kuralları için `CLAUDE.md` dosyasına bakın.

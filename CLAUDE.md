@@ -23,7 +23,8 @@ Dağcı Doğal'ın QR kodlarının açtığı **statik** sayfaların deposu.
 /assets/css/site.css    → tüm sayfaların ortak stili
 /assets/img/            → logo.svg, favicon.svg
 /assets/vcf/            → rehbere eklenen .vcf kartları
-404.html, robots.txt, sitemap.xml, CNAME
+404.html, robots.txt, sitemap.xml
+Dockerfile, nginx.conf   → Coolify'ın kullandığı sunum yapılandırması
 ```
 
 ## Yeni QR sayfası ekleme
@@ -36,6 +37,9 @@ Dağcı Doğal'ın QR kodlarının açtığı **statik** sayfaların deposu.
 3. Tüm yolları **kökten mutlak** yaz (`/assets/...`), göreli yazma —
    adres sonunda `/` olmadan da çalışması gerekir.
 4. Kök `index.html` içindeki listeye ve `sitemap.xml`'e satırı ekle.
+
+Dockerfile `COPY . .` yaptığı için yeni klasör **otomatik** imaja girer;
+ayrıca bir şey eklemeye gerek yok.
 
 ## Ortak stil sistemi
 
@@ -80,6 +84,25 @@ git push origin main
 ```
 
 Commit mesajları Türkçe ve kısa yazılır (örn. `dagcidogal: telefon numarası güncellendi`).
+
+### Yayına alma — Coolify (VPS)
+
+Site VPS üzerindeki **Coolify** ile yayınlanıyor. Coolify bu depoyu izliyor;
+**`main`'e push edildiği anda otomatik olarak çeker ve yeniden deploy eder.**
+Elle yapılacak başka bir adım yok — deploy = push.
+
+Sunum `Dockerfile` + `nginx.conf` ile yapılır (Coolify build pack: *Dockerfile*):
+
+- `nginx:1.27-alpine` üzerine tüm statik dosyalar kopyalanır, port **80**.
+- `try_files $uri $uri/ =404` → `/dagcidogal` gibi temiz adresler klasördeki
+  `index.html`'i açar.
+- HTML `no-cache` ile sunulur; sayfa güncellenince QR okutan kişi eski
+  sürümü görmez. `/assets/` 5 dakika cache'lenir.
+- `.vcf` dosyaları `text/vcard` tipiyle sunulur (rehbere ekleme çalışsın diye).
+- Bulunamayan adresler `404.html`'e düşer.
+
+nginx davranışını değiştirmek gerekirse `nginx.conf` düzenlenir; push
+yeterlidir. GitHub Pages kullanılmıyor, bu yüzden depoda `CNAME` dosyası yok.
 
 ## Sayfa sahibi bilgileri
 
