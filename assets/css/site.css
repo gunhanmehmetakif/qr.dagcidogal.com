@@ -80,13 +80,15 @@ a { color: inherit; }
 }
 
 .hero__badge {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   margin: 0 auto 18px;
-  opacity: .55;
+  opacity: .5;
 }
 
 .logo {
+  position: relative;
+  z-index: 1;
   width: 104px;
   height: 104px;
   margin: 0 auto;
