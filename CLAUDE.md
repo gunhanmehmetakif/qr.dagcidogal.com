@@ -34,15 +34,20 @@ Dockerfile, nginx.conf   → Coolify'ın kullandığı sunum yapılandırması
 |---|---|
 | `logo.webp` | renkli logo — açık zeminde |
 | `logo-ters.webp` | krem logo — koyu yeşil başlıkta |
-| `kapak.webp` | kartın üstündeki banner (1000×482 oranında kesilmiş) |
+| `kapak.webp` | kartın üstündeki banner — mağaza içi fotoğrafı, 2.075 oranında kesilmiş |
 | `desen.webp` | sayfa arka planı |
 | `og.jpg` | WhatsApp/Facebook paylaşım önizlemesi (1200×630) |
 | `favicon.png`, `apple-touch-icon.png` | sekme ve ana ekran ikonu |
 | `platform/*.png` | Trendyol, Hepsiburada, n11, Instagram, Facebook, YouTube logoları |
 
-`kapak.webp` **CSS'te kırpılmaz** — `.cover` `aspect-ratio: 1000/482` kullanır,
-yani görsel banner oranında dosyanın kendisinde kesilmiştir. Fotoğraf
+`kapak.webp` **CSS'te kırpılmaz** — `.cover` `aspect-ratio: 1000/482` (≈2.075)
+kullanır, yani görsel banner oranında dosyanın kendisinde kesilmiştir. Fotoğraf
 değişirse yeni dosya da aynı orana getirilmeli, yoksa CSS'teki oran güncellenmeli.
+
+Şu anki banner `logo/image copy 2.png` dosyasından kesildi; soldaki tanıtım
+yazısı kırpılarak atıldı. Kaynak yalnızca 960 px genişliğinde olduğu için
+banner yüksek çözünürlüklü telefonlarda hafif yumuşak görünür — daha büyük
+bir mağaza fotoğrafı gelirse aynı oranda kesilip değiştirilmeli.
 
 Platform logoları `https://www.google.com/s2/favicons?domain=<alan>&sz=128`
 ile indirilip yerelde tutuluyor; sayfa dışarıya hiçbir istek atmaz.

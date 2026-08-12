@@ -80,6 +80,9 @@ a { color: inherit; }
 /* --- marka başlığı: banner'a taşan yuvarlak logo ------------------------ */
 
 .hero {
+  /* flow-root şart: yoksa .hero__avatar'ın negatif üst boşluğu bu kutuyla
+     birleşir (margin collapsing) ve logo yerine tüm beyaz blok yukarı kayar */
+  display: flow-root;
   padding: 0 26px 24px;
   text-align: center;
   background: var(--card);
