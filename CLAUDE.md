@@ -20,12 +20,13 @@ Dağcı Doğal'ın QR kodlarının açtığı **statik** sayfaların deposu.
 ```
 /                       → index.html   (QR sayfalarının listesi, noindex)
 /dagcidogal/            → index.html   (dijital kartvizit)
+/poset/                 → index.html   (kartvizitin poşet kopyası)
 /tanitim                → klasörü yok! nginx.conf'ta 302 yönlendirme
 /assets/css/site.css    → tüm sayfaların ortak stili
 /assets/img/            → web için optimize marka görselleri
 /assets/vcf/            → rehbere eklenen .vcf kartları
 /logo/                  → marka kaynak dosyaları (yayınlanmaz, .dockerignore)
-/qr-kodlar/             → basılacak QR PNG'leri (yayınlanmaz, .dockerignore)
+/qr-kodlar/             → basılacak QR dosyaları (yayınlanmaz, .dockerignore)
 404.html, robots.txt, sitemap.xml
 Dockerfile, nginx.conf   → Coolify'ın kullandığı sunum yapılandırması
 ```
@@ -134,7 +135,7 @@ location ~* ^/kampanya/?$ {
 ## QR kodu üretme
 
 Basılacak QR kodları `tools/qr_uret.py` ile üretilir, çıktılar `qr-kodlar/`
-altına yazılır. Bu klasör `.dockerignore`'da — PNG'ler siteye **yayınlanmaz**,
+altına yazılır. Bu klasör `.dockerignore`'da — dosyalar siteye **yayınlanmaz**,
 yalnızca matbaaya gitmek üzere depoda durur.
 
 ```bash
@@ -144,13 +145,22 @@ python tools/qr_uret.py
 Yeni bir kod için betikteki `KODLAR` listesine `("dosya-adi", "adres")` satırı
 ekleyip betiği yeniden çalıştır. Tek bağımlılık `segno` (saf Python).
 
+Her adres için **iki dosya** üretilir:
+
+| Dosya | Kullanım |
+|---|---|
+| `<ad>.svg` | vektör — **matbaaya tercihen bu gönderilir**, her boyutta keskin |
+| `<ad>.png` | 1640×1640 px, 300 dpi gömülü (~13,9 cm) — Word/WhatsApp gibi SVG kabul etmeyen yerler için |
+
 Üretim tercihleri ve nedenleri:
 
 - **Hata toleransı `h` (%30).** Koli bandı, kırışmış etiket veya matbaa
   lekesinde bile okunsun diye. Adresler kısa olduğu için kod yine küçük kalıyor
-  (`/tanitim` → sürüm 4, 33×33 modül).
+  (`/tanitim` ve `/poset` → sürüm 4, 33×33 modül).
 - **Sessiz alan 4 modül.** Standart bu; azaltılırsa okuyucular kodu bulamaz.
   Baskıda QR'ın etrafına çerçeve/yazı konacaksa bu beyaz boşluk korunmalı.
+- **Modül boyu 40 px, 300 dpi.** PNG'yi baskı çözünürlüğüne çıkarır. Daha küçük
+  basılırsa efektif çözünürlük artar, yani bu ölçü her baskı boyu için güvenli.
 - **Renk `--forest` (`#26441A`), zemin beyaz.** Beyazla kontrast oranı ~13:1,
   okuyucular için fazlasıyla yeterli. Daha açık bir marka rengi (`--leaf` gibi)
   **kullanılmamalı** — kontrast düşer, kod okunmaz hale gelir.
@@ -158,7 +168,7 @@ ekleyip betiği yeniden çalıştır. Tek bağımlılık `segno` (saf Python).
 Üretilen PNG baskıya gitmeden önce çözülerek doğrulanmalı:
 
 ```bash
-python -c "import cv2; print(cv2.QRCodeDetector().detectAndDecode(cv2.imread('qr-kodlar/tanitim.png'))[0])"
+python -c "import cv2; print(cv2.QRCodeDetector().detectAndDecode(cv2.imread('qr-kodlar/poset.png'))[0])"
 ```
 
 (`opencv-python-headless` yalnızca bu doğrulama için gerekir, üretimde değil.)
