@@ -25,6 +25,7 @@ import segno
 KODLAR = [
     ("tanitim", "https://qr.dagcidogal.com/tanitim"),
     ("poset", "https://qr.dagcidogal.com/poset"),
+    ("nar-i-kudret", "https://qr.dagcidogal.com/nar-i-kudret"),
 ]
 
 # site.css'teki --forest ile ayni; beyaz zeminde kontrast orani ~13:1,
