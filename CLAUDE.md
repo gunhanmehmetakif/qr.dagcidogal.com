@@ -43,6 +43,7 @@ Dockerfile, nginx.conf   → Coolify'ın kullandığı sunum yapılandırması
 | `og.jpg` | WhatsApp/Facebook paylaşım önizlemesi (1200×630) |
 | `favicon.png`, `apple-touch-icon.png` | sekme ve ana ekran ikonu |
 | `platform/*.png` | Trendyol, Hepsiburada, n11, Instagram, Facebook, YouTube logoları |
+| `kudret-nari.webp` | Kudret Narı ürün fotoğrafı — `/nar-i-kudret` sayfasında, kaynağı `logo/kudret-nari-kavanoz.webp` |
 
 `kapak.webp` **CSS'te kırpılmaz** — `.cover` `aspect-ratio: 1000/482` (≈2.075)
 kullanır, yani görsel banner oranında dosyanın kendisinde kesilmiştir. Fotoğraf
