@@ -20,3 +20,6 @@ logo/image*.png
 
 # harita üretim betiğinin indirdiği OSM karo önbelleği
 tools/tiles/
+
+# Internal working notes (kept locally)
+/CLAUDE.md

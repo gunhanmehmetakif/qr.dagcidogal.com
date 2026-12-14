@@ -16,3 +16,6 @@ tools/
 
 # basiya giden QR kodlari — sitede yayinlanmaz
 qr-kodlar/
+
+# portfolio images for README (not part of the site)
+docs/
